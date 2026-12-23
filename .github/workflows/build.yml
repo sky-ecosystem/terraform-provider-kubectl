@@ -20,9 +20,9 @@ jobs:
     env:
       GO111MODULE: on
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up GO ${{env.GO_VERSION}}.x
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{env.GO_VERSION}}
           check-latest: true
@@ -38,9 +38,9 @@ jobs:
     env:
       GO111MODULE: on
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up GO ${{env.GO_VERSION}}.x
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{env.GO_VERSION}}
           check-latest: true
@@ -51,7 +51,7 @@ jobs:
       - name: Run unit tests
         run: make test
       - name: Archive code coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-code-coverage-report
@@ -73,12 +73,21 @@ jobs:
     env:
       GO111MODULE: on
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up GO ${{env.GO_VERSION}}.x
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{env.GO_VERSION}}
           check-latest: true
+
+      # Run the acceptance tests with OpenTofu. This also stops terraform-plugin-sdk
+      # from downloading Terraform via hc-install, whose embedded PGP key has expired.
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_wrapper: false
+          # Exports TF_ACC_TERRAFORM_PATH, TF_ACC_PROVIDER_HOST and TF_ACC_PROVIDER_NAMESPACE
+          provider_acceptance_tests: true
 
       - run: echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
       - name: Setup Environment
@@ -92,7 +101,7 @@ jobs:
       - name: Stop k3s
         run: make k3s-stop
       - name: Archive code coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testacc-${{matrix.k3s_version}}-code-coverage-report
@@ -103,9 +112,9 @@ jobs:
     env:
       GO111MODULE: on
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up GO ${{env.GO_VERSION}}.x
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{env.GO_VERSION}}
           check-latest: true
@@ -121,9 +130,9 @@ jobs:
     env:
       GO111MODULE: on
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up GO ${{env.GO_VERSION}}.x
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{env.GO_VERSION}}
           check-latest: true
@@ -138,13 +147,13 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up GO ${{env.GO_VERSION}}.x
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: ${{env.GO_VERSION}}
           check-latest: true
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v10.0.0
         with:
-          version: v1.60
+          version: v2.16.0

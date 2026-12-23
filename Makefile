@@ -13,8 +13,9 @@ dist:
 	goreleaser build --single-target --skip validate --clean
 
 test-setup:
-	@go install gotest.tools/gotestsum@latest
-	@go install github.com/boumenot/gocover-cobertura@latest
+	@# These tools may need a newer Go than go.mod; actions/setup-go sets GOTOOLCHAIN=local
+	@GOTOOLCHAIN=auto go install gotest.tools/gotestsum@latest
+	@GOTOOLCHAIN=auto go install github.com/boumenot/gocover-cobertura@latest
 	rm -rf ./build
 	mkdir -p ./build
 
