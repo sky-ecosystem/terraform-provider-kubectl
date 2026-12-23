@@ -954,7 +954,7 @@ func getLiveManifestFields_WithIgnoredFields(ignoredFields []string, userProvide
 	}
 
 	sort.Strings(userKeys)
-	returnedValues := []string{}
+	returnedValues := make([]string, 0, len(userKeys))
 	for _, k := range userKeys {
 		returnedValues = append(returnedValues, fmt.Sprintf("%s=%s", k, flattenedUser[k]))
 	}
@@ -972,4 +972,5 @@ var kubernetesControlFields = []string{
 	"metadata.resourceVersion",
 	"metadata.uid",
 	"metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+	"metadata.managedFields",
 }

@@ -1,0 +1,46 @@
+version: "2"
+run:
+  timeout: 5m
+output:
+  formats:
+    text:
+      path: stderr
+      colors: false
+    html:
+      path: ./build/lint-report.html
+    checkstyle:
+      path: ./build/lint-report-checkstyle.xml
+linters:
+  default: none
+  enable:
+    # default linters
+    #- errcheck
+    #- govet
+    #- ineffassign
+    #- staticcheck
+    #- unused
+
+    # additional enabled
+    #- bodyclose
+    #- goconst
+    #- gosec
+    #- misspell
+    - prealloc
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
